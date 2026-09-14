@@ -61,5 +61,14 @@
     "citations": 4,
     "quartile": "Scopus",
     "doi": "https://dl.acm.org/doi/abs/10.1145/3723178.3723312"
-  }
+  },
+{
+    "title": "Fusion of machine learning techniques for robust anomaly detection in cybersecurity during data sharing",
+    "year": 2026,
+    "venue": "AIP Conference Proceedings, 3462(1), 060008",
+    "authors": ["R. Ahmed", "A. Sen", "N. Fahad", "M. J. Hossen", "S. H. Tasnim", "S. Hossain", "T. Ahmed"],
+    "citations": 0,
+    "quartile": 0,
+    "doi": "https://doi.org/10.1063/5.0312873"
+}
 ]
