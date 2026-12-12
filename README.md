@@ -26,7 +26,23 @@ It's a static site (HTML, CSS and plain JavaScript, no build step), deployed on 
    python fetch_publications.py             # also refresh citation counts
    ```
 
-A GitHub Action (`.github/workflows/update-publications.yml`) runs the script every Monday. It looks up each paper by DOI on Semantic Scholar and only raises citation counts. If the lookup fails, nothing changes.
+### Automatic citation updates (Google Scholar)
+
+A GitHub Action (`.github/workflows/update-publications.yml`) runs every Monday, or on demand from the Actions tab. It:
+
+- reads your Google Scholar profile through [SerpAPI](https://serpapi.com) and updates each paper's citation count, plus your total citations, h-index, i10-index and citations per year (saved in `scholar_stats.json`);
+- never lowers a count or touches hand-edited fields;
+- opens a pull request when Scholar lists a paper that isn't on the site yet, so you can add its quartile, DOI and summary first (to skip a paper for good, add its title to `ignored_papers.json`);
+- keeps the last numbers and fails the run if the fetch fails, so GitHub emails you.
+
+**Setup (once):**
+1. Sign up at serpapi.com (the free plan has 100 searches a month; this uses about 4–5).
+2. Copy your API key from the SerpAPI dashboard.
+3. In this repo on GitHub: Settings > Secrets and variables > Actions > New repository secret. Name: `SERPAPI_KEY`, value: your key.
+4. Settings > Actions > General > Workflow permissions: tick "Allow GitHub Actions to create and approve pull requests" (needed for new-paper PRs).
+5. Actions tab > Update Publications > Run workflow, to fill in the numbers straight away.
+
+Until `SERPAPI_KEY` is set, the job uses Semantic Scholar (by DOI) instead.
 
 ## Run locally
 

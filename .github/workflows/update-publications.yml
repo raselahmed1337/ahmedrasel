@@ -2,11 +2,16 @@ name: Update Publications
 
 on:
   schedule:
-    - cron: '0 0 * * 1' # Every Monday at 00:00 UTC
+    - cron: '0 0 * * 1' # Every Monday at 00:00 UTC (fits SerpAPI's free plan)
   workflow_dispatch: # Run manually from the Actions tab
 
 permissions:
-  contents: write # needed to push the updated files
+  contents: write       # push updated citation counts
+  pull-requests: write  # open a PR when Google Scholar lists a new paper
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
 
 jobs:
   update-pubs:
@@ -23,15 +28,38 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
-      # Updates citation counts by DOI and re-renders the list in index.html.
-      # If Semantic Scholar is unreachable, existing counts are kept.
-      - name: Refresh citation counts
+      # Reads Google Scholar through SerpAPI (repo secret SERPAPI_KEY).
+      # If the fetch fails, the existing numbers are kept and this step fails,
+      # so GitHub emails you about the failed run.
+      - name: Fetch citations
+        id: fetch
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python fetch_publications.py
 
-      - name: Commit and push changes
+      - name: Commit updated citations
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add publications.json index.html
+          git add publications.json scholar_stats.json index.html
           git diff --staged --quiet || git commit -m "chore: update citation counts"
           git push
+
+      # New papers are never published on their own: they go into a pull
+      # request so you can add the quartile, summary and DOI before merging.
+      - name: Open a pull request for new papers
+        if: steps.fetch.outputs.new_papers != '' && steps.fetch.outputs.new_papers != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH=auto/new-papers
+          git checkout -B "$BRANCH"
+          python fetch_publications.py --add-pending
+          git add publications.json index.html
+          git commit -m "Add ${{ steps.fetch.outputs.new_papers }} new paper(s) from Google Scholar"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --head "$BRANCH" --base main \
+              --title "New papers found on Google Scholar" \
+              --body "Google Scholar lists papers that aren't on the site yet. Before merging, fill in \`quartile\`, \`doi\`, \`summary\` and check the author names in \`publications.json\`, then run \`python fetch_publications.py --offline\`. To skip a paper for good, add its title to \`ignored_papers.json\` and close this PR."
+          fi

@@ -149,6 +149,21 @@ document.addEventListener('click', async (e) => {
     setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 2000);
 });
 
+// --- SORT PUBLICATIONS ---
+document.querySelectorAll('.pub-sort button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        const list = document.getElementById('publications-list');
+        const cards = [...list.children];
+        const num = (el, k) => Number(el.dataset[k]) || 0;
+        cards.sort((a, b) => key === 'citations'
+            ? num(b, 'citations') - num(a, 'citations') || num(b, 'year') - num(a, 'year')
+            : num(b, 'year') - num(a, 'year') || num(b, 'citations') - num(a, 'citations'));
+        cards.forEach(c => list.appendChild(c));
+        document.querySelectorAll('.pub-sort button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+});
+
 // --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('year').textContent = new Date().getFullYear();
