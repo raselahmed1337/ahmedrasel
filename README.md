@@ -1,52 +1,37 @@
 # Rasel Ahmed — Academic Portfolio
 
-Welcome to my academic portfolio. I'm Rasel Ahmed — a student and developer passionate about web development, data analysis, and building clean, accessible projects.
+Source for my academic portfolio site: **https://raselahmed1337.vercel.app**
 
-## About
+It's a static site (HTML, CSS and plain JavaScript, no build step), deployed on Vercel.
 
-This portfolio showcases coursework, projects, and experiments across web development (HTML/CSS/JavaScript) and Python-based data projects. The site highlights practical examples, project descriptions, live demos (where available), and source code links.
+## Files
 
-## Projects
+| File | What it is |
+| --- | --- |
+| `index.html` | The page. The publications list inside it is generated (see below). |
+| `style.css` | Styles, including light and dark themes. |
+| `script.js` | Background animation, dark mode toggle, mobile menu. |
+| `publications.json` | Publication data, edited by hand. |
+| `fetch_publications.py` | Updates citation counts and renders the publications into `index.html`. |
+| `cv.pdf` | CV for the "Download CV" button. |
 
-- Project Name 1 — Short one-line description of the project and what technologies were used.
-- Project Name 2 — Short one-line description. Include links to live demos or source when available.
-- Data Analysis Project — Brief description of dataset and key insights or visualizations.
+## Updating publications
 
-(Replace the placeholder project names with your actual projects and links.)
+1. Edit `publications.json`. Each paper has `title`, `year`, `venue`, `authors`, `citations`, `quartile` (for example `Q1` or `Scopus`), `doi` (without `https://doi.org/`) and `first_author`.
+2. Render the list into the page:
 
-## Technologies
+   ```bash
+   pip install requests
+   python fetch_publications.py --offline   # render only
+   python fetch_publications.py             # also refresh citation counts
+   ```
 
-This repository uses:
+A GitHub Action (`.github/workflows/update-publications.yml`) runs the script every Monday. It looks up each paper by DOI on Semantic Scholar and only raises citation counts. If the lookup fails, nothing changes.
 
-- HTML, CSS, JavaScript for front-end projects
-- Python for data analysis and scripts
+## Run locally
 
-## How to run locally
+```bash
+python -m http.server 8000
+```
 
-1. Clone the repository:
-
-   git clone https://github.com/raselahmed1337/ahmedrasel.git
-2. Open the project folder and open index.html in your browser, or serve with a simple HTTP server:
-
-   python -m http.server 8000
-
-3. For Python projects, create a virtual environment and install required packages (if any):
-
-   python -m venv venv
-   source venv/bin/activate  # macOS/Linux
-   venv\Scripts\activate   # Windows
-
-   pip install -r requirements.txt
-
-## Contributing
-
-Contributions and suggestions are welcome. If you'd like to improve the portfolio or add projects, open an issue or submit a pull request.
-
-## Contact
-
-- GitHub: https://github.com/raselahmed1337
-- Email: (add your email here)
-
-## License
-
-This repository is open-source — add a license file if you want to specify terms.
+Then open http://localhost:8000.

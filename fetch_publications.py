@@ -1,46 +1,132 @@
-import requests
+"""Refresh citation counts and re-render the publications list in index.html.
+
+publications.json is the source of truth and is edited by hand (titles, authors,
+quartile labels, DOIs, first-author flag). This script only:
+  1. looks up each paper by its DOI on Semantic Scholar and updates "citations"
+     (a count is never lowered, and papers that can't be found keep their count);
+  2. renders the list into index.html between the PUBLICATIONS markers, so the
+     papers are in the page itself and visible to search engines.
+
+If the Semantic Scholar request fails, nothing is fetched and the existing
+counts are kept, so a failed run can never empty the list.
+
+Usage:
+  python fetch_publications.py            # fetch counts, then render
+  python fetch_publications.py --offline  # render only (after editing the JSON)
+"""
+
+import html
 import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
 
-AUTHOR_NAME = "Rasel Ahmed"
-# Filter to ensure we only get papers by THIS Rasel Ahmed
-KNOWN_COAUTHORS = ["Fahad", "Miah", "Hossen", "Tan", "Ali", "Gan", "Yip"]
+import requests
 
-def fetch_papers():
-    # Search Semantic Scholar API
-    url = f"https://api.semanticscholar.org/graph/v1/paper/search?query={AUTHOR_NAME.replace(' ', '+')}&fields=title,year,venue,authors,citationCount,externalIds&limit=100"
-    headers = {'User-Agent': 'RaselAhmedPortfolio/1.0 (mailto:raselahmed1337@gmail.com)'}
-    
-    response = requests.get(url, headers=headers)
-    if response.status_code != 200:
-        print(f"Error fetching data: {response.status_code}")
-        return []
-    
-    data = response.json()
-    papers = []
-    
-    for paper in data.get('data', []):
-        authors = [author['name'] for author in paper.get('authors', [])]
-        author_names_str = " ".join(authors).lower()
-        
-        # Check if Rasel Ahmed is an author AND a known co-author is present
-        is_rasel = any("rasel ahmed" in a.lower() for a in authors)
-        has_known_coauthor = any(coauthor.lower() in author_names_str for coauthor in KNOWN_COAUTHORS)
-        
-        if is_rasel and has_known_coauthor:
-            papers.append({
-                "title": paper.get('title'),
-                "year": paper.get('year'),
-                "venue": paper.get('venue'),
-                "authors": authors,
-                "citations": paper.get('citationCount', 0),
-                "doi": paper.get('externalIds', {}).get('DOI', '')
-            })
-            
-    return papers
+ROOT = Path(__file__).resolve().parent
+PUBS_FILE = ROOT / "publications.json"
+INDEX_FILE = ROOT / "index.html"
+MY_NAME = "R. Ahmed"
+BATCH_URL = "https://api.semanticscholar.org/graph/v1/paper/batch"
+
+
+def fetch_citation_counts(dois):
+    """Return {doi: citationCount} for the DOIs Semantic Scholar knows, or None on failure."""
+    try:
+        res = requests.post(
+            BATCH_URL,
+            params={"fields": "citationCount"},
+            json={"ids": [f"DOI:{d}" for d in dois]},
+            headers={"User-Agent": "academic-portfolio-citation-updater/1.0"},
+            timeout=30,
+        )
+    except requests.RequestException as exc:
+        print(f"Request failed: {exc}")
+        return None
+    if res.status_code != 200:
+        print(f"Semantic Scholar returned HTTP {res.status_code}; keeping existing counts.")
+        return None
+    counts = {}
+    for doi, paper in zip(dois, res.json()):
+        if paper and paper.get("citationCount") is not None:
+            counts[doi] = paper["citationCount"]
+    return counts
+
+
+def badge_class(label):
+    label = label.lower()
+    if label == "q1":
+        return "badge-q1"
+    if "scopus" in label or "web of science" in label:
+        return "badge-scopus"
+    return "badge-index"
+
+
+def render_pub(pub):
+    authors = ", ".join(
+        f"<strong>{html.escape(a)}</strong>" if a == MY_NAME else html.escape(a)
+        for a in pub["authors"]
+    )
+    title = html.escape(pub["title"])
+    if pub.get("doi"):
+        url = f"https://doi.org/{pub['doi']}"
+        title = f'<a href="{url}" target="_blank" rel="noopener">{title}</a>'
+    badges = []
+    if pub.get("first_author"):
+        badges.append('<span class="badge badge-first">First author</span>')
+    if pub.get("quartile"):
+        q = html.escape(pub["quartile"])
+        label = f"{q} Journal" if re.fullmatch(r"Q[1-4]", q) else q
+        badges.append(f'<span class="badge {badge_class(q)}">{label}</span>')
+    badges.append(f'<span class="badge badge-cite">{pub["citations"]} citations</span>')
+    return (
+        '                <article class="pub-card">\n'
+        f'                    <h3 class="pub-title">{title}</h3>\n'
+        f'                    <p class="pub-authors">{authors} ({pub["year"]})</p>\n'
+        f'                    <p class="pub-venue">{html.escape(pub.get("venue", ""))}</p>\n'
+        f'                    <div class="pub-badges">{"".join(badges)}</div>\n'
+        "                </article>\n"
+    )
+
+
+def render_index(pubs, updated):
+    total = sum(p["citations"] for p in pubs)
+    pubs = sorted(pubs, key=lambda p: (-p["year"], -p["citations"]))
+    block = (
+        "<!-- PUBLICATIONS:START (generated by fetch_publications.py, do not edit by hand) -->\n"
+        f'            <p class="pub-summary">{len(pubs)} publications · {total} citations '
+        f"(counts as of {updated})</p>\n"
+        '            <div id="publications-list">\n'
+        + "".join(render_pub(p) for p in pubs)
+        + "            </div>\n"
+        "            <!-- PUBLICATIONS:END -->"
+    )
+    text = INDEX_FILE.read_text(encoding="utf-8")
+    pattern = re.compile(r"<!-- PUBLICATIONS:START.*?<!-- PUBLICATIONS:END -->", re.S)
+    if not pattern.search(text):
+        sys.exit("PUBLICATIONS markers not found in index.html")
+    text = pattern.sub(lambda _: block, text)
+    text = re.sub(r'(<span data-total-citations>)\d+(</span>)', rf"\g<1>{total}\g<2>", text)
+    INDEX_FILE.write_text(text, encoding="utf-8")
+    return total
+
+
+def main():
+    pubs = json.loads(PUBS_FILE.read_text(encoding="utf-8"))
+    if "--offline" not in sys.argv:
+        dois = [p["doi"] for p in pubs if p.get("doi")]
+        counts = fetch_citation_counts(dois)
+        if counts:
+            for p in pubs:
+                new = counts.get(p.get("doi"))
+                if new is not None and new > p["citations"]:
+                    print(f"{p['citations']:>4} -> {new:>4}  {p['title'][:60]}")
+                    p["citations"] = new
+            PUBS_FILE.write_text(json.dumps(pubs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    total = render_index(pubs, date.today().strftime("%b %Y"))
+    print(f"Rendered {len(pubs)} publications ({total} citations) into index.html")
+
 
 if __name__ == "__main__":
-    papers = fetch_papers()
-    # Save to publications.json
-    with open('publications.json', 'w', encoding='utf-8') as f:
-        json.dump(papers, f, indent=2, ensure_ascii=False)
-    print(f"✅ Successfully updated {len(papers)} papers.")
+    main()

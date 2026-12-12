@@ -2,8 +2,11 @@ name: Update Publications
 
 on:
   schedule:
-    - cron: '0 0 * * 1' # Runs every Monday at 00:00 UTC
-  workflow_dispatch: # Allows you to trigger it manually from the GitHub UI
+    - cron: '0 0 * * 1' # Every Monday at 00:00 UTC
+  workflow_dispatch: # Run manually from the Actions tab
+
+permissions:
+  contents: write # needed to push the updated files
 
 jobs:
   update-pubs:
@@ -20,13 +23,15 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
-      - name: Fetch publications from Semantic Scholar
+      # Updates citation counts by DOI and re-renders the list in index.html.
+      # If Semantic Scholar is unreachable, existing counts are kept.
+      - name: Refresh citation counts
         run: python fetch_publications.py
 
       - name: Commit and push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add publications.json
-          git diff --staged --quiet || git commit -m "chore: auto-update publications via Semantic Scholar API"
+          git add publications.json index.html
+          git diff --staged --quiet || git commit -m "chore: update citation counts"
           git push
