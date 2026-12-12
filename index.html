@@ -15,8 +15,11 @@
     <meta property="og:title" content="Rasel Ahmed | AI Researcher">
     <meta property="og:description" content="Explainable AI, agentic AI and healthcare informatics. Publications, research experience and projects.">
     <meta property="og:url" content="https://raselahmed1337.vercel.app/">
-    <meta property="og:image" content="https://raselahmed1337.vercel.app/profile.jpeg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://raselahmed1337.vercel.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Rasel Ahmed, AI researcher: explainable AI, agentic AI and healthcare informatics">
+    <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json">
     {
@@ -82,16 +85,20 @@
     <header class="hero">
         <div class="container">
             <div class="profile-wrapper">
+                <!-- TODO(Rasel): replace profile.jpeg with a professional headshot (square, at least 400x400, plain background). -->
                 <img src="profile.jpeg" alt="Portrait of Rasel Ahmed" class="profile-photo" width="160" height="160" fetchpriority="high">
             </div>
             <h1>Rasel Ahmed</h1>
             <p class="subtitle">Prospective PhD Researcher specializing in <strong>Explainable AI</strong>, <strong>Agentic Systems</strong>, and <strong>Healthcare Informatics</strong>.</p>
+            <p class="availability"><span class="status-dot" aria-hidden="true"></span>Open to PhD positions starting Fall 2027 · <a href="mailto:raselahmed1337@gmail.com">raselahmed1337@gmail.com</a></p>
             <div class="social-links">
-                <a href="mailto:raselahmed1337@gmail.com" class="social-link">✉️ Email</a>
-                <a href="https://scholar.google.com/citations?user=1qLYFGYAAAAJ&hl=en" target="_blank" rel="noopener" class="social-link">🎓 Scholar</a>
-                <a href="https://www.linkedin.com/in/raselahmed1337/" target="_blank" rel="noopener" class="social-link">💼 LinkedIn</a>
-                <a href="https://www.researchgate.net/profile/Rasel-Ahmed-12" target="_blank" rel="noopener" class="social-link">🔬 ResearchGate</a>
-                <a href="https://github.com/raselahmed1337" target="_blank" rel="noopener" class="social-link">💻 GitHub</a>
+                <a href="mailto:raselahmed1337@gmail.com" class="social-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.2 7 12 11.5 18.8 7H5.2Z"/></svg>Email</a>
+                <a href="https://scholar.google.com/citations?user=1qLYFGYAAAAJ&hl=en" target="_blank" rel="noopener" class="social-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 9.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.4l-6 3.3-6-3.3Z"/></svg>Google Scholar</a>
+                <!-- TODO(Rasel): add your ORCID iD (orcid.org/0000-...) and uncomment this link, and add it to "sameAs" in the JSON-LD in <head>.
+                <a href="https://orcid.org/YOUR-ORCID-ID" target="_blank" rel="noopener" class="social-link"><span class="icon icon-mono" aria-hidden="true">iD</span>ORCID</a> -->
+                <a href="https://www.researchgate.net/profile/Rasel-Ahmed-12" target="_blank" rel="noopener" class="social-link"><span class="icon icon-mono" aria-hidden="true">RG</span>ResearchGate</a>
+                <a href="https://www.linkedin.com/in/raselahmed1337/" target="_blank" rel="noopener" class="social-link"><span class="icon icon-mono" aria-hidden="true">in</span>LinkedIn</a>
+                <a href="https://github.com/raselahmed1337" target="_blank" rel="noopener" class="social-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
             </div>
         </div>
     </header>
@@ -202,51 +209,139 @@
             <div id="publications-list">
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.1007/s44163-025-00708-9" target="_blank" rel="noopener">HyOPTEnsemble: Custom-weighted soft-voting hyperparameter optimization ensemble model with explainable AI for predicting mental state among university students</a></h3>
+                    <p class="pub-summary-line">A custom-weighted ensemble with hyperparameter optimization and explainable AI that predicts university students&#x27; mental state.</p>
                     <p class="pub-authors"><strong>R. Ahmed</strong>, N. Fahad, K. Bhattacharjee, M. S. U. Miah, M. J. Hossen (2026)</p>
                     <p class="pub-venue">Discover Artificial Intelligence, 6, Article 136</p>
                     <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-q1">Q1 Journal</span><span class="badge badge-cite">3 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.1007/s44163-025-00708-9" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@article{ahmed2026hyoptensemble,
+  title = {{HyOPTEnsemble: Custom-weighted soft-voting hyperparameter optimization ensemble model with explainable AI for predicting mental state among university students}},
+  author = {Ahmed, R. and Fahad, N. and Bhattacharjee, K. and Miah, M. S. U. and Hossen, M. J.},
+  journal = {Discover Artificial Intelligence},
+  year = {2026},
+  doi = {10.1007/s44163-025-00708-9}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.1063/5.0312873" target="_blank" rel="noopener">Fusion of machine learning techniques for robust anomaly detection in cybersecurity during data sharing</a></h3>
+                    <p class="pub-summary-line">Combining machine learning techniques to detect anomalies and attacks when data is shared.</p>
                     <p class="pub-authors"><strong>R. Ahmed</strong>, A. Sen, N. Fahad, M. J. Hossen, S. H. Tasnim, S. Hossain, T. Ahmed (2026)</p>
                     <p class="pub-venue">AIP Conference Proceedings, 3462(1), 060008</p>
                     <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-scopus">Scopus</span><span class="badge badge-cite">0 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.1063/5.0312873" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@inproceedings{ahmed2026fusion,
+  title = {{Fusion of machine learning techniques for robust anomaly detection in cybersecurity during data sharing}},
+  author = {Ahmed, R. and Sen, A. and Fahad, N. and Hossen, M. J. and Tasnim, S. H. and Hossain, S. and Ahmed, T.},
+  booktitle = {AIP Conference Proceedings},
+  year = {2026},
+  doi = {10.1063/5.0312873}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.3389/fdgth.2025.1653369" target="_blank" rel="noopener">Generative artificial intelligence in clinical practice: A mini-review of applications, benefits, and limitations (2020–2025)</a></h3>
+                    <p class="pub-summary-line">A review of how generative AI was used in clinical practice from 2020 to 2025, and what it can and can&#x27;t do yet.</p>
                     <p class="pub-authors">N. Fahad, S. B. Hasan, <strong>R. Ahmed</strong>, R. I. Rabbi, F. Ahmed, M. J. Hossen, T. H. Liew (2025)</p>
                     <p class="pub-venue">Frontiers in Digital Health, 7, 1653369</p>
                     <div class="pub-badges"><span class="badge badge-q1">Q1 Journal</span><span class="badge badge-cite">15 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.3389/fdgth.2025.1653369" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@article{fahad2025generative,
+  title = {{Generative artificial intelligence in clinical practice: A mini-review of applications, benefits, and limitations (2020–2025)}},
+  author = {Fahad, N. and Hasan, S. B. and Ahmed, R. and Rabbi, R. I. and Ahmed, F. and Hossen, M. J. and Liew, T. H.},
+  journal = {Frontiers in Digital Health},
+  year = {2025},
+  doi = {10.3389/fdgth.2025.1653369}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169218" target="_blank" rel="noopener">Two-stage load scheduling optimization for balancing demand-side and supply-side objectives</a></h3>
+                    <p class="pub-summary-line">A two-stage optimization model that schedules electrical load to balance what consumers need against what suppliers can provide.</p>
                     <p class="pub-authors"><strong>R. Ahmed</strong>, W. N. Tan, M. T. Gan, S. C. Yip (2025)</p>
                     <p class="pub-venue">2025 IEEE International Conference on Environment and Electrical Engineering &amp; IEEE Industrial and Commercial Power Systems Europe</p>
                     <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-scopus">Scopus, Web of Science</span><span class="badge badge-cite">0 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169218" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@inproceedings{ahmed2025twostage,
+  title = {{Two-stage load scheduling optimization for balancing demand-side and supply-side objectives}},
+  author = {Ahmed, R. and Tan, W. N. and Gan, M. T. and Yip, S. C.},
+  booktitle = {2025 IEEE International Conference on Environment and Electrical Engineering \&amp; IEEE Industrial and Commercial Power Systems Europe},
+  year = {2025},
+  doi = {10.1109/EEEIC/ICPSEurope64998.2025.11169218}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.1063/5.0299187" target="_blank" rel="noopener">Advancements in human movement monitoring: A comprehensive approach leveraging deep learning and machine learning techniques</a></h3>
+                    <p class="pub-summary-line">A study of deep learning and machine learning methods for monitoring human movement.</p>
                     <p class="pub-authors">F. S. Prity, N. Fahad, <strong>R. Ahmed</strong>, M. K. Morol, K. O. M. Goh, R. J. Sadib, K. A. Rahman (2025)</p>
                     <p class="pub-venue">AIP Conference Proceedings, 3367(1), 020001</p>
                     <div class="pub-badges"><span class="badge badge-scopus">Scopus</span><span class="badge badge-cite">0 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.1063/5.0299187" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@inproceedings{prity2025advancements,
+  title = {{Advancements in human movement monitoring: A comprehensive approach leveraging deep learning and machine learning techniques}},
+  author = {Prity, F. S. and Fahad, N. and Ahmed, R. and Morol, M. K. and Goh, K. O. M. and Sadib, R. J. and Rahman, K. A.},
+  booktitle = {AIP Conference Proceedings},
+  year = {2025},
+  doi = {10.1063/5.0299187}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.1016/j.health.2024.100362" target="_blank" rel="noopener">A novel integrated logistic regression model enhanced with recursive feature elimination and explainable artificial intelligence for dementia prediction</a></h3>
+                    <p class="pub-summary-line">An interpretable logistic regression model, with recursive feature elimination and explainable AI, for early dementia prediction.</p>
                     <p class="pub-authors"><strong>R. Ahmed</strong>, N. Fahad, M. S. U. Miah, M. J. Hossen, M. K. Morol, M. Mahmud, M. M. Rahman (2024)</p>
                     <p class="pub-venue">Healthcare Analytics, 6, 100362</p>
                     <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-q1">Q1 Journal</span><span class="badge badge-cite">46 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.1016/j.health.2024.100362" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@article{ahmed2024novel,
+  title = {{A novel integrated logistic regression model enhanced with recursive feature elimination and explainable artificial intelligence for dementia prediction}},
+  author = {Ahmed, R. and Fahad, N. and Miah, M. S. U. and Hossen, M. J. and Morol, M. K. and Mahmud, M. and Rahman, M. M.},
+  journal = {Healthcare Analytics},
+  year = {2024},
+  doi = {10.1016/j.health.2024.100362}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.47839/ijc.23.1.3441" target="_blank" rel="noopener">Preventing students’ mental health problems with the help of data mining</a></h3>
+                    <p class="pub-summary-line">Using data mining to spot early signs of mental health problems among students.</p>
                     <p class="pub-authors">M. N. Hossain, N. Fahad, <strong>R. Ahmed</strong>, A. Sen, M. S. Al Huda, M. I. Hossen (2024)</p>
                     <p class="pub-venue">International Journal of Computing, 23(1), 101–108</p>
                     <div class="pub-badges"><span class="badge badge-index">Q3 Journal</span><span class="badge badge-cite">15 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.47839/ijc.23.1.3441" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@article{hossain2024preventing,
+  title = {{Preventing students’ mental health problems with the help of data mining}},
+  author = {Hossain, M. N. and Fahad, N. and Ahmed, R. and Sen, A. and Al Huda, M. S. and Hossen, M. I.},
+  journal = {International Journal of Computing},
+  year = {2024},
+  doi = {10.47839/ijc.23.1.3441}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
                 <article class="pub-card">
                     <h3 class="pub-title"><a href="https://doi.org/10.1145/3723178.3723312" target="_blank" rel="noopener">MIC: Medical image classification using chest X-ray (COVID-19 &amp; pneumonia) dataset with the help of CNN and customized CNN</a></h3>
+                    <p class="pub-summary-line">CNN and customized CNN models that classify chest X-rays as COVID-19, pneumonia or normal.</p>
                     <p class="pub-authors">N. Fahad, <strong>R. Ahmed</strong>, F. Jahan, R. J. Sadib, M. K. Morol, M. A. A. Jubair (2024)</p>
                     <p class="pub-venue">Proceedings of the 3rd International Conference on Computing Advancements, 1007–1013</p>
                     <div class="pub-badges"><span class="badge badge-scopus">Scopus</span><span class="badge badge-cite">4 citations</span></div>
+                    <div class="pub-actions">
+                        <a class="pub-link" href="https://doi.org/10.1145/3723178.3723312" target="_blank" rel="noopener">Paper</a>
+                        <details class="pub-cite"><summary>Cite</summary><pre>@inproceedings{fahad2024mic,
+  title = {{MIC: Medical image classification using chest X-ray (COVID-19 \&amp; pneumonia) dataset with the help of CNN and customized CNN}},
+  author = {Fahad, N. and Ahmed, R. and Jahan, F. and Sadib, R. J. and Morol, M. K. and Jubair, M. A. A.},
+  booktitle = {Proceedings of the 3rd International Conference on Computing Advancements},
+  year = {2024},
+  doi = {10.1145/3723178.3723312}
+}</pre><button type="button" class="copy-bib">Copy BibTeX</button></details>
+                    </div>
                 </article>
             </div>
             <!-- PUBLICATIONS:END -->
@@ -327,5 +422,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <!-- Vercel Web Analytics: turn it on in the Vercel dashboard (Project > Analytics > Enable) -->
+    <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

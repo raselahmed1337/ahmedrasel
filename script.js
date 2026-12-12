@@ -135,6 +135,20 @@ navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('o
 navMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
+// --- COPY BIBTEX ---
+document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.copy-bib');
+    if (!btn) return;
+    const text = btn.parentElement.querySelector('pre').textContent;
+    try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+    } catch {
+        btn.textContent = 'Select and copy the text above';
+    }
+    setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 2000);
+});
+
 // --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('year').textContent = new Date().getFullYear();
