@@ -13,7 +13,6 @@ It's a static site (HTML, CSS and plain JavaScript, no build step), deployed on 
 | `script.js` | Background animation, dark mode toggle, mobile menu. |
 | `publications.json` | Publication data, edited by hand. |
 | `fetch_publications.py` | Updates citation counts and renders the publications into `index.html`. |
-| `cv.pdf` | CV for the "Download CV" button. |
 
 ## Updating publications
 

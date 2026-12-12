@@ -221,16 +221,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* CV button */
-.hero-cta { margin-bottom: 1.5rem; }
-.cta-button {
-    display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px;
-    background: var(--primary); color: #fff; font-weight: 700; text-decoration: none;
-    box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.5); transition: transform 0.3s var(--ease-fluid);
-}
-[data-theme="dark"] .cta-button { color: #0b1120; }
-.cta-button:hover { transform: translateY(-2px); }
-
 /* News */
 .news-list { list-style: none; }
 .news-list li {
