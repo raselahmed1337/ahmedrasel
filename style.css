@@ -269,3 +269,49 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .fade-in { opacity: 1; transform: none; }
 }
+
+/* Availability line */
+.availability {
+    display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+    padding: 0.45rem 1rem; margin-bottom: 1.5rem; border-radius: 999px;
+    background: var(--glass-surface); border: 1px solid var(--glass-border);
+    font-size: 0.9rem; font-weight: 600; color: var(--text-main);
+}
+.availability a { color: var(--primary); text-decoration: none; }
+.availability a:hover { text-decoration: underline; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
+
+/* Icons in profile links */
+.social-link { display: inline-flex; align-items: center; gap: 0.45rem; }
+.icon { width: 1.05em; height: 1.05em; fill: currentColor; flex-shrink: 0; }
+.icon-mono {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.35em; height: 1.35em; padding: 0 2px; border-radius: 4px;
+    font-size: 0.7rem; font-weight: 800; line-height: 1;
+}
+.social-link .icon-mono { background: var(--text-main); color: var(--bg-base); }
+.social-link:hover .icon-mono { background: var(--primary); }
+
+/* Publication extras */
+.pub-summary-line { font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.4rem; line-height: 1.55; }
+.pub-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; margin-top: 0.75rem; }
+.pub-link, .pub-cite > summary {
+    font-size: 0.8rem; font-weight: 600; color: var(--primary); text-decoration: none; cursor: pointer;
+    padding: 0.2rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; list-style: none;
+}
+.pub-cite > summary::-webkit-details-marker { display: none; }
+.pub-link:hover, .pub-cite > summary:hover { background: var(--primary); color: var(--bg-base); }
+.pub-cite { min-width: 0; }
+.pub-cite > summary { display: inline-block; }
+.pub-cite[open] { flex-basis: 100%; }
+.pub-cite pre {
+    margin-top: 0.6rem; padding: 0.9rem; border-radius: 8px; overflow-x: auto;
+    background: rgba(15, 23, 42, 0.06); font-size: 0.75rem; line-height: 1.5;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+}
+[data-theme="dark"] .pub-cite pre { background: rgba(255, 255, 255, 0.06); }
+.copy-bib {
+    margin-top: 0.5rem; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    padding: 0.25rem 0.8rem; border-radius: 6px; border: 1px solid var(--glass-border);
+    background: var(--glass-surface); color: var(--text-main);
+}

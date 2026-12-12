@@ -15,7 +15,9 @@
     "citations": 46,
     "quartile": "Q1",
     "doi": "10.1016/j.health.2024.100362",
-    "first_author": true
+    "first_author": true,
+    "summary": "An interpretable logistic regression model, with recursive feature elimination and explainable AI, for early dementia prediction.",
+    "code": ""
   },
   {
     "title": "Generative artificial intelligence in clinical practice: A mini-review of applications, benefits, and limitations (2020–2025)",
@@ -33,7 +35,9 @@
     "citations": 15,
     "quartile": "Q1",
     "doi": "10.3389/fdgth.2025.1653369",
-    "first_author": false
+    "first_author": false,
+    "summary": "A review of how generative AI was used in clinical practice from 2020 to 2025, and what it can and can't do yet.",
+    "code": ""
   },
   {
     "title": "Preventing students’ mental health problems with the help of data mining",
@@ -50,7 +54,9 @@
     "citations": 15,
     "quartile": "Q3",
     "doi": "10.47839/ijc.23.1.3441",
-    "first_author": false
+    "first_author": false,
+    "summary": "Using data mining to spot early signs of mental health problems among students.",
+    "code": ""
   },
   {
     "title": "HyOPTEnsemble: Custom-weighted soft-voting hyperparameter optimization ensemble model with explainable AI for predicting mental state among university students",
@@ -66,7 +72,9 @@
     "citations": 3,
     "quartile": "Q1",
     "doi": "10.1007/s44163-025-00708-9",
-    "first_author": true
+    "first_author": true,
+    "summary": "A custom-weighted ensemble with hyperparameter optimization and explainable AI that predicts university students' mental state.",
+    "code": ""
   },
   {
     "title": "Two-stage load scheduling optimization for balancing demand-side and supply-side objectives",
@@ -81,7 +89,9 @@
     "citations": 0,
     "quartile": "Scopus, Web of Science",
     "doi": "10.1109/EEEIC/ICPSEurope64998.2025.11169218",
-    "first_author": true
+    "first_author": true,
+    "summary": "A two-stage optimization model that schedules electrical load to balance what consumers need against what suppliers can provide.",
+    "code": ""
   },
   {
     "title": "Advancements in human movement monitoring: A comprehensive approach leveraging deep learning and machine learning techniques",
@@ -99,7 +109,9 @@
     "citations": 0,
     "quartile": "Scopus",
     "doi": "10.1063/5.0299187",
-    "first_author": false
+    "first_author": false,
+    "summary": "A study of deep learning and machine learning methods for monitoring human movement.",
+    "code": ""
   },
   {
     "title": "MIC: Medical image classification using chest X-ray (COVID-19 & pneumonia) dataset with the help of CNN and customized CNN",
@@ -116,7 +128,9 @@
     "citations": 4,
     "quartile": "Scopus",
     "doi": "10.1145/3723178.3723312",
-    "first_author": false
+    "first_author": false,
+    "summary": "CNN and customized CNN models that classify chest X-rays as COVID-19, pneumonia or normal.",
+    "code": ""
   },
   {
     "title": "Fusion of machine learning techniques for robust anomaly detection in cybersecurity during data sharing",
@@ -134,6 +148,8 @@
     "citations": 0,
     "quartile": "Scopus",
     "doi": "10.1063/5.0312873",
-    "first_author": true
+    "first_author": true,
+    "summary": "Combining machine learning techniques to detect anomalies and attacks when data is shared.",
+    "code": ""
   }
 ]

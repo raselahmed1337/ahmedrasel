@@ -1,7 +1,8 @@
 """Refresh citation counts and re-render the publications list in index.html.
 
 publications.json is the source of truth and is edited by hand (titles, authors,
-quartile labels, DOIs, first-author flag). This script only:
+quartile labels, DOIs, first-author flag,
+  one-line summary, code link). This script only:
   1. looks up each paper by its DOI on Semantic Scholar and updates "citations"
      (a count is never lowered, and papers that can't be found keep their count);
   2. renders the list into index.html between the PUBLICATIONS markers, so the
@@ -63,15 +64,50 @@ def badge_class(label):
     return "badge-index"
 
 
+def bib_author(name):
+    """"R. J. Sadib" -> "Sadib, R. J." (initials end with a dot, the rest is the surname)."""
+    parts = name.split()
+    initials = [p for p in parts if p.endswith(".")]
+    surname = " ".join(p for p in parts if not p.endswith("."))
+    return f"{surname}, {' '.join(initials)}" if initials else surname
+
+
+def esc(text):
+    return text.replace("&", r"\&")
+
+
+def bibtex(pub):
+    venue = pub.get("venue", "")
+    is_conf = bool(re.search(r"Proceedings|Conference", venue, re.I))
+    first = pub["authors"][0].split()[-1].lower()
+    word = re.sub(r"[^a-z]", "", pub["title"].split()[0].lower()) or "paper"
+    if word in {"a", "an", "the"}:
+        word = re.sub(r"[^a-z]", "", pub["title"].split()[1].lower())
+    fields = [
+        ("title", "{" + esc(pub["title"]) + "}"),
+        ("author", " and ".join(bib_author(a) for a in pub["authors"])),
+        ("booktitle" if is_conf else "journal", esc(re.sub(r",\s*[\d(].*$", "", venue))),
+        ("year", str(pub["year"])),
+    ]
+    if pub.get("doi"):
+        fields.append(("doi", pub["doi"]))
+    body = ",\n".join(f"  {k} = {{{v}}}" for k, v in fields)
+    return f"@{'inproceedings' if is_conf else 'article'}{{{first}{pub['year']}{word},\n{body}\n}}"
+
+
 def render_pub(pub):
     authors = ", ".join(
         f"<strong>{html.escape(a)}</strong>" if a == MY_NAME else html.escape(a)
         for a in pub["authors"]
     )
     title = html.escape(pub["title"])
+    links = []
     if pub.get("doi"):
         url = f"https://doi.org/{pub['doi']}"
         title = f'<a href="{url}" target="_blank" rel="noopener">{title}</a>'
+        links.append(f'<a class="pub-link" href="{url}" target="_blank" rel="noopener">Paper</a>')
+    if pub.get("code"):
+        links.append(f'<a class="pub-link" href="{html.escape(pub["code"])}" target="_blank" rel="noopener">Code</a>')
     badges = []
     if pub.get("first_author"):
         badges.append('<span class="badge badge-first">First author</span>')
@@ -80,12 +116,23 @@ def render_pub(pub):
         label = f"{q} Journal" if re.fullmatch(r"Q[1-4]", q) else q
         badges.append(f'<span class="badge {badge_class(q)}">{label}</span>')
     badges.append(f'<span class="badge badge-cite">{pub["citations"]} citations</span>')
+    summary = (
+        f'                    <p class="pub-summary-line">{html.escape(pub["summary"])}</p>\n'
+        if pub.get("summary") else ""
+    )
     return (
         '                <article class="pub-card">\n'
         f'                    <h3 class="pub-title">{title}</h3>\n'
-        f'                    <p class="pub-authors">{authors} ({pub["year"]})</p>\n'
+        + summary
+        + f'                    <p class="pub-authors">{authors} ({pub["year"]})</p>\n'
         f'                    <p class="pub-venue">{html.escape(pub.get("venue", ""))}</p>\n'
         f'                    <div class="pub-badges">{"".join(badges)}</div>\n'
+        '                    <div class="pub-actions">\n'
+        f'                        {"".join(links)}\n'
+        '                        <details class="pub-cite"><summary>Cite</summary>'
+        f'<pre>{html.escape(bibtex(pub))}</pre>'
+        '<button type="button" class="copy-bib">Copy BibTeX</button></details>\n'
+        "                    </div>\n"
         "                </article>\n"
     )
 
