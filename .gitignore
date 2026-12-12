@@ -21,4 +21,5 @@ with open(os.path.join(folder_name, ".gitignore"), "w", encoding="utf-8") as f:
 print("✅ Created: .gitignore")
 
 print(f"\n🎉 Success! All files have been created in the '{folder_name}' folder.")
-print("You can now open this folder, review the files, and push them to GitHub.")
+print("You can now open this folder, review the files, and push them to GitHub.")__pycache__/
+*.pyc
