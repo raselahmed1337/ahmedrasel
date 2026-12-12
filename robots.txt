@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raselahmed1337.vercel.app/sitemap.xml

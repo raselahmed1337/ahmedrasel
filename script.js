@@ -1,9 +1,24 @@
 // --- FLUID NEURAL NETWORK ANIMATION ---
+// Decorative only. Skipped entirely for visitors who ask for reduced motion.
 const canvas = document.getElementById('neural-canvas');
 const ctx = canvas.getContext('2d');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let neurons = [];
-const neuronCount = 50; // Slightly fewer for cleaner look
-const connectionDistance = 180; // Longer connections for fluidity
+let colors = { neuron: '', synapse: '' };
+let animationId = null;
+const connectionDistance = 160;
+
+function neuronCount() {
+    // Fewer points on small screens: the pairwise check grows with n².
+    return window.innerWidth < 768 ? 22 : 40;
+}
+
+function readColors() {
+    // Read CSS variables once (and again on theme change), not on every frame.
+    const style = getComputedStyle(document.documentElement);
+    colors.neuron = style.getPropertyValue('--neuron-color').trim();
+    colors.synapse = style.getPropertyValue('--synapse-rgb').trim();
+}
 
 function resizeCanvas() {
     canvas.width = window.innerWidth;
@@ -14,8 +29,7 @@ class Neuron {
     constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        // Slower, more organic movement
-        this.vx = (Math.random() - 0.5) * 0.3; 
+        this.vx = (Math.random() - 0.5) * 0.3;
         this.vy = (Math.random() - 0.5) * 0.3;
         this.radius = Math.random() * 2 + 1.5;
     }
@@ -23,130 +37,123 @@ class Neuron {
     update() {
         this.x += this.vx;
         this.y += this.vy;
-
         if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
         if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-    }
-
-    draw() {
-        const style = getComputedStyle(document.documentElement);
-        const color = style.getPropertyValue('--neuron-color').trim();
-        
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
     }
 }
 
 function initNeurons() {
-    neurons = [];
-    for (let i = 0; i < neuronCount; i++) {
-        neurons.push(new Neuron());
-    }
+    neurons = Array.from({ length: neuronCount() }, () => new Neuron());
 }
 
-function animateNeurons() {
+function drawFrame() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    const style = getComputedStyle(document.documentElement);
-    const synapseColor = style.getPropertyValue('--synapse-color').trim();
+    ctx.lineWidth = 0.8;
+    const maxSq = connectionDistance * connectionDistance;
 
-    neurons.forEach(neuron => {
-        neuron.update();
-        neuron.draw();
+    for (let i = 0; i < neurons.length; i++) {
+        const a = neurons[i];
+        a.update();
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
+        ctx.fillStyle = colors.neuron;
+        ctx.fill();
 
-        neurons.forEach(other => {
-            const dx = neuron.x - other.x;
-            const dy = neuron.y - other.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < connectionDistance) {
-                const opacity = 1 - (dist / connectionDistance);
+        // Each pair is checked once (j > i), not twice.
+        for (let j = i + 1; j < neurons.length; j++) {
+            const b = neurons[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < maxSq) {
+                const opacity = (1 - Math.sqrt(distSq) / connectionDistance) * 0.35;
+                ctx.strokeStyle = `rgba(${colors.synapse}, ${opacity.toFixed(3)})`;
                 ctx.beginPath();
-                ctx.moveTo(neuron.x, neuron.y);
-                ctx.lineTo(other.x, other.y);
-                // Fluid line drawing
-                ctx.strokeStyle = synapseColor.replace(')', `, ${opacity * 0.5})`).replace('rgba', 'rgba');
-                ctx.lineWidth = 0.8;
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
                 ctx.stroke();
             }
-        });
-    });
-
-    requestAnimationFrame(animateNeurons);
-}
-
-// --- DARK MODE LOGIC ---
-const toggle = document.getElementById('theme-toggle');
-const currentTheme = localStorage.getItem('theme');
-if (currentTheme) {
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    toggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-}
-
-toggle.addEventListener('click', () => {
-    let theme = document.documentElement.getAttribute('data-theme');
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    toggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-});
-
-// --- PUBLICATIONS LOADER ---
-async function loadPublications() {
-    try {
-        const res = await fetch('publications.json');
-        const data = await res.json();
-        const list = document.getElementById('publications-list');
-        let html = '';
-        
-        data.forEach(pub => {
-            const badge = pub.quartile === 'Q1' ? '<span class="badge badge-q1">Q1 Journal</span>' : 
-                          pub.quartile ? `<span class="badge badge-cite">${pub.quartile}</span>` : '';
-            
-            html += `
-                <div class="pub-card fade-in">
-                    <div class="pub-title">${pub.title}</div>
-                    <div class="pub-meta">
-                        ${badge}
-                        <span class="badge badge-cite">${pub.citations} Citations</span>
-                        <br>${pub.authors.join(', ')} (${pub.year})
-                    </div>
-                </div>
-            `;
-        });
-        list.innerHTML = html;
-        
-        // Re-trigger animations for new elements
-        const newFaders = list.querySelectorAll('.fade-in');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        newFaders.forEach(f => observer.observe(f));
-
-    } catch(e) { 
-        document.getElementById('publications-list').innerHTML = '<p style="color:var(--text-muted)">Publications loading...</p>';
+        }
     }
+    animationId = requestAnimationFrame(drawFrame);
 }
 
-// --- INITIALIZATION ---
-window.addEventListener('resize', resizeCanvas);
-document.addEventListener('DOMContentLoaded', () => {
+function startAnimation() {
+    if (reduceMotion.matches || animationId !== null) return;
     resizeCanvas();
     initNeurons();
-    animateNeurons();
-    loadPublications();
+    animationId = requestAnimationFrame(drawFrame);
+}
 
-    // Scroll Observer for Fade-ins
+function stopAnimation() {
+    if (animationId !== null) cancelAnimationFrame(animationId);
+    animationId = null;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+reduceMotion.addEventListener('change', () => (reduceMotion.matches ? stopAnimation() : startAnimation()));
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        if (animationId === null) return;
+        resizeCanvas();
+        initNeurons();
+    }, 200);
+});
+
+// --- DARK MODE ---
+// The initial theme is set by an inline script in <head> (saved choice, else system setting).
+const themeToggle = document.getElementById('theme-toggle');
+
+function syncToggle() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeToggle.textContent = dark ? '☀️' : '🌙';
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    syncToggle();
+    readColors();
+});
+
+// --- MOBILE MENU ---
+const navToggle = document.getElementById('nav-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+function setMenu(open) {
+    navMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+navMenu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+// --- INITIALIZATION ---
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('year').textContent = new Date().getFullYear();
+    syncToggle();
+    readColors();
+    startAnimation();
+
+    // Fade sections in as they scroll into view.
     const faders = document.querySelectorAll('.fade-in');
-    const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+        faders.forEach(f => f.classList.add('visible'));
+        return;
+    }
     const appearOnScroll = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add('visible');
             observer.unobserve(entry.target);
         });
-    }, appearOptions);
-    faders.forEach(fader => { appearOnScroll.observe(fader); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    faders.forEach(f => appearOnScroll.observe(f));
 });

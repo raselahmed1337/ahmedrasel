@@ -4,57 +4,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rasel Ahmed | AI Researcher</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Rasel Ahmed: AI researcher at Multimedia University, Malaysia, working on explainable AI, agentic AI and healthcare informatics. Publications, research experience and projects.">
+    <meta name="author" content="Rasel Ahmed">
+    <link rel="canonical" href="https://raselahmed1337.vercel.app/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- Link previews (LinkedIn, WhatsApp, X) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Rasel Ahmed | AI Researcher">
+    <meta property="og:description" content="Explainable AI, agentic AI and healthcare informatics. Publications, research experience and projects.">
+    <meta property="og:url" content="https://raselahmed1337.vercel.app/">
+    <meta property="og:image" content="https://raselahmed1337.vercel.app/profile.jpeg">
+    <meta name="twitter:card" content="summary">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rasel Ahmed",
+      "url": "https://raselahmed1337.vercel.app/",
+      "image": "https://raselahmed1337.vercel.app/profile.jpeg",
+      "jobTitle": "Graduate Research Assistant",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "Multimedia University" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "American International University-Bangladesh" },
+      "knowsAbout": ["Machine Learning", "Explainable AI", "Agentic AI", "Healthcare Informatics", "Mathematical Optimization"],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=1qLYFGYAAAAJ",
+        "https://www.linkedin.com/in/raselahmed1337/",
+        "https://www.researchgate.net/profile/Rasel-Ahmed-12",
+        "https://github.com/raselahmed1337"
+      ]
+    }
+    </script>
+
+    <!-- Set the theme before first paint to avoid a light/dark flash -->
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Neural Network Animation Canvas -->
-    <canvas id="neural-canvas"></canvas>
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
     <!-- Organic Gradient Mesh -->
-    <div class="fluid-mesh"></div>
+    <div class="fluid-mesh" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Floating Nav Island -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <a href="#" class="nav-logo">R.A.</a>
-        <ul class="nav-menu">
+        <ul class="nav-menu" id="nav-menu">
             <li><a href="#profile">Profile</a></li>
+            <li><a href="#news">News</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙</button></li>
+            <li><a href="#skills">Skills</a></li>
         </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </nav>
 
     <header class="hero">
         <div class="container">
             <div class="profile-wrapper">
-                <img src="profile.jpeg" alt="Rasel Ahmed" class="profile-photo">
+                <img src="profile.jpeg" alt="Portrait of Rasel Ahmed" class="profile-photo" width="160" height="160" fetchpriority="high">
             </div>
             <h1>Rasel Ahmed</h1>
             <p class="subtitle">Prospective PhD Researcher specializing in <strong>Explainable AI</strong>, <strong>Agentic Systems</strong>, and <strong>Healthcare Informatics</strong>.</p>
             <div class="social-links">
                 <a href="mailto:raselahmed1337@gmail.com" class="social-link">✉️ Email</a>
-                <a href="https://scholar.google.com/citations?user=1qLYFGYAAAAJ&hl=en" target="_blank" class="social-link">🎓 Scholar</a>
-                <a href="https://www.linkedin.com/in/raselahmed1337/" target="_blank" class="social-link">💼 LinkedIn</a>
-                <a href="https://www.researchgate.net/profile/Rasel-Ahmed-12" target="_blank" class="social-link">🔬 ResearchGate</a>
-                <a href="https://github.com/raselahmed1337" target="_blank" class="social-link">💻 GitHub</a>
+                <a href="https://scholar.google.com/citations?user=1qLYFGYAAAAJ&hl=en" target="_blank" rel="noopener" class="social-link">🎓 Scholar</a>
+                <a href="https://www.linkedin.com/in/raselahmed1337/" target="_blank" rel="noopener" class="social-link">💼 LinkedIn</a>
+                <a href="https://www.researchgate.net/profile/Rasel-Ahmed-12" target="_blank" rel="noopener" class="social-link">🔬 ResearchGate</a>
+                <a href="https://github.com/raselahmed1337" target="_blank" rel="noopener" class="social-link">💻 GitHub</a>
             </div>
         </div>
     </header>
 
-    <main class="container">
+    <main class="container" id="main">
         <!-- Profile -->
         <section id="profile" class="section fade-in">
             <h2 class="section-title">Research Profile</h2>
             <div class="card">
-                <p>Prospective PhD researcher with a Software Engineering degree and research experience in machine learning, explainable AI, healthcare informatics, and mathematical optimization, alongside a growing interest in agentic AI. My FRGS-funded master’s research focuses on mathematical model development and optimization, while my earlier work addressed dementia and mental-state prediction and medical-image analysis. I have co-authored five journal articles (four published in Q1/Q2) and three conference papers, including a first-author IEEE EEEIC-2025 paper, with more than 88 citations and collaborations spanning Bangladesh, the USA, the UK, and Malaysia. Through doctoral study, I aim to develop reliable, interpretable, and agentic AI systems for healthcare and other high-impact decision-making applications.</p>
+                <p>Prospective PhD researcher with a Software Engineering degree and research experience in machine learning, explainable AI, healthcare informatics, and mathematical optimization, alongside a growing interest in agentic AI. My FRGS-funded master’s research focuses on mathematical model development and optimization, while my earlier work addressed dementia and mental-state prediction and medical-image analysis. <!-- TODO(Rasel): check "five journal articles (four published in Q1/Q2)". The publications list shows four journal papers: three Q1 and one Q3. -->
+                    I have co-authored five journal articles (four published in Q1/Q2) and three conference papers, including a first-author IEEE EEEIC-2025 paper, with <span data-total-citations>83</span> citations and collaborations spanning Bangladesh, the USA, the UK, and Malaysia. Through doctoral study, I aim to develop reliable, interpretable, and agentic AI systems for healthcare and other high-impact decision-making applications.</p>
             </div>
             
             <div class="card" style="margin-top: -1rem;">
                 <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--primary);">Research Interests</h3>
                 <p style="color: var(--text-muted);">Machine Learning · Explainable AI · Agentic AI · Healthcare Informatics · Mathematical Optimization · Artificial Intelligence</p>
             </div>
+        </section>
+
+        <!-- News -->
+        <section id="news" class="section fade-in">
+            <h2 class="section-title">News</h2>
+            <!-- TODO(Rasel): add exact months, and your current status, e.g.
+                 "Dec 2026: Applying for PhD positions starting Fall 2027" or "2026: Submitted master's thesis". -->
+            <ul class="news-list">
+                <li><span class="news-date">2026</span> <span>HyOPTEnsemble paper published in <em>Discover Artificial Intelligence</em> (first author).</span></li>
+                <li><span class="news-date">2025</span> <span>First-author paper on two-stage load scheduling optimization presented at IEEE EEEIC 2025.</span></li>
+                <li><span class="news-date">2025</span> <span>Participated in the ASEAN Technology Cooperation &amp; Development Summit 2025, Malaysia.</span></li>
+            </ul>
         </section>
 
         <!-- Education Section -->
@@ -64,6 +130,7 @@
             <div class="timeline-item">
                 <div class="timeline-header">
                     <span class="timeline-title">Master’s by Research in Artificial Intelligence and Engineering</span>
+                    <!-- TODO(Rasel): July 2026 has passed. Update to your real status, e.g. "Aug 2024 – July 2026 (thesis submitted)" or "Aug 2024 – Present". -->
                     <span class="timeline-date">Aug 2024 – July 2026</span>
                 </div>
                 <div class="timeline-subtitle">Multimedia University (MMU), Cyberjaya, Malaysia</div>
@@ -93,6 +160,7 @@
             <div class="timeline-item">
                 <div class="timeline-header">
                     <span class="timeline-title">Graduate Research Assistant</span>
+                    <!-- TODO(Rasel): update this date to match the master's entry above. -->
                     <span class="timeline-date">Aug 2024 – July 2026</span>
                 </div>
                 <div class="timeline-subtitle">Multimedia University (MMU), Cyberjaya, Malaysia</div>
@@ -129,49 +197,93 @@
         <!-- Publications (Dynamic) -->
         <section id="publications" class="section fade-in">
             <h2 class="section-title">Selected Publications</h2>
+            <!-- PUBLICATIONS:START (generated by fetch_publications.py, do not edit by hand) -->
+            <p class="pub-summary">8 publications · 83 citations (counts as of Dec 2026)</p>
             <div id="publications-list">
-                <p style="text-align: center; padding: 2rem; color: var(--text-muted);">Loading publications...</p>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.1007/s44163-025-00708-9" target="_blank" rel="noopener">HyOPTEnsemble: Custom-weighted soft-voting hyperparameter optimization ensemble model with explainable AI for predicting mental state among university students</a></h3>
+                    <p class="pub-authors"><strong>R. Ahmed</strong>, N. Fahad, K. Bhattacharjee, M. S. U. Miah, M. J. Hossen (2026)</p>
+                    <p class="pub-venue">Discover Artificial Intelligence, 6, Article 136</p>
+                    <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-q1">Q1 Journal</span><span class="badge badge-cite">3 citations</span></div>
+                </article>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.1063/5.0312873" target="_blank" rel="noopener">Fusion of machine learning techniques for robust anomaly detection in cybersecurity during data sharing</a></h3>
+                    <p class="pub-authors"><strong>R. Ahmed</strong>, A. Sen, N. Fahad, M. J. Hossen, S. H. Tasnim, S. Hossain, T. Ahmed (2026)</p>
+                    <p class="pub-venue">AIP Conference Proceedings, 3462(1), 060008</p>
+                    <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-scopus">Scopus</span><span class="badge badge-cite">0 citations</span></div>
+                </article>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.3389/fdgth.2025.1653369" target="_blank" rel="noopener">Generative artificial intelligence in clinical practice: A mini-review of applications, benefits, and limitations (2020–2025)</a></h3>
+                    <p class="pub-authors">N. Fahad, S. B. Hasan, <strong>R. Ahmed</strong>, R. I. Rabbi, F. Ahmed, M. J. Hossen, T. H. Liew (2025)</p>
+                    <p class="pub-venue">Frontiers in Digital Health, 7, 1653369</p>
+                    <div class="pub-badges"><span class="badge badge-q1">Q1 Journal</span><span class="badge badge-cite">15 citations</span></div>
+                </article>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169218" target="_blank" rel="noopener">Two-stage load scheduling optimization for balancing demand-side and supply-side objectives</a></h3>
+                    <p class="pub-authors"><strong>R. Ahmed</strong>, W. N. Tan, M. T. Gan, S. C. Yip (2025)</p>
+                    <p class="pub-venue">2025 IEEE International Conference on Environment and Electrical Engineering &amp; IEEE Industrial and Commercial Power Systems Europe</p>
+                    <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-scopus">Scopus, Web of Science</span><span class="badge badge-cite">0 citations</span></div>
+                </article>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.1063/5.0299187" target="_blank" rel="noopener">Advancements in human movement monitoring: A comprehensive approach leveraging deep learning and machine learning techniques</a></h3>
+                    <p class="pub-authors">F. S. Prity, N. Fahad, <strong>R. Ahmed</strong>, M. K. Morol, K. O. M. Goh, R. J. Sadib, K. A. Rahman (2025)</p>
+                    <p class="pub-venue">AIP Conference Proceedings, 3367(1), 020001</p>
+                    <div class="pub-badges"><span class="badge badge-scopus">Scopus</span><span class="badge badge-cite">0 citations</span></div>
+                </article>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.1016/j.health.2024.100362" target="_blank" rel="noopener">A novel integrated logistic regression model enhanced with recursive feature elimination and explainable artificial intelligence for dementia prediction</a></h3>
+                    <p class="pub-authors"><strong>R. Ahmed</strong>, N. Fahad, M. S. U. Miah, M. J. Hossen, M. K. Morol, M. Mahmud, M. M. Rahman (2024)</p>
+                    <p class="pub-venue">Healthcare Analytics, 6, 100362</p>
+                    <div class="pub-badges"><span class="badge badge-first">First author</span><span class="badge badge-q1">Q1 Journal</span><span class="badge badge-cite">46 citations</span></div>
+                </article>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.47839/ijc.23.1.3441" target="_blank" rel="noopener">Preventing students’ mental health problems with the help of data mining</a></h3>
+                    <p class="pub-authors">M. N. Hossain, N. Fahad, <strong>R. Ahmed</strong>, A. Sen, M. S. Al Huda, M. I. Hossen (2024)</p>
+                    <p class="pub-venue">International Journal of Computing, 23(1), 101–108</p>
+                    <div class="pub-badges"><span class="badge badge-index">Q3 Journal</span><span class="badge badge-cite">15 citations</span></div>
+                </article>
+                <article class="pub-card">
+                    <h3 class="pub-title"><a href="https://doi.org/10.1145/3723178.3723312" target="_blank" rel="noopener">MIC: Medical image classification using chest X-ray (COVID-19 &amp; pneumonia) dataset with the help of CNN and customized CNN</a></h3>
+                    <p class="pub-authors">N. Fahad, <strong>R. Ahmed</strong>, F. Jahan, R. J. Sadib, M. K. Morol, M. A. A. Jubair (2024)</p>
+                    <p class="pub-venue">Proceedings of the 3rd International Conference on Computing Advancements, 1007–1013</p>
+                    <div class="pub-badges"><span class="badge badge-scopus">Scopus</span><span class="badge badge-cite">4 citations</span></div>
+                </article>
             </div>
+            <!-- PUBLICATIONS:END -->
         </section>
 
         <!-- Projects -->
         <section id="projects" class="section fade-in">
-            <h2 class="section-title">Key Projects</h2>
+            <h2 class="section-title">Projects</h2>
+            <!-- TODO(Rasel): add one concrete result per project if you have one (accuracy, users, papers). -->
             <div class="skills-grid">
-                
-                <!-- Project 1: Dementia Prediction -->
-                <div class="project-card">
-                    <div class="project-icon">🧠</div>
-                    <h3>Dementia Prediction with XAI</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">Developed a novel integrated logistic regression model enhanced with Recursive Feature Elimination (RFE) and Explainable AI for early dementia detection.</p>
-                    <div style="margin-top: 1rem;">
-                        <span class="badge badge-q1">Q1 Journal</span>
-                        <span class="badge badge-cite">46 Citations</span>
-                    </div>
-                </div>
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🩺</div>
+                    <h3><a href="https://github.com/raselahmed1337/medai-audit-agent" target="_blank" rel="noopener">MedAI Audit Agent</a></h3>
+                    <p class="project-desc">A LangGraph medical research agent with provenance tracking, a hash-chained audit log, human-in-the-loop approval for sensitive actions, and tool-failure detection and recovery.</p>
+                    <div class="project-tags"><span class="badge badge-cite">LangGraph</span><span class="badge badge-cite">Agentic AI</span><span class="badge badge-cite">Python</span></div>
+                </article>
 
-                <!-- Project 2: Mental State Prediction -->
-                <div class="project-card">
-                    <div class="project-icon">📊</div>
-                    <h3>HyOPTEnsemble (Mental Health)</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">Built a custom-weighted soft-voting hyperparameter optimization ensemble model to predict mental states among university students with high accuracy.</p>
-                    <div style="margin-top: 1rem;">
-                        <span class="badge badge-q1">Q1 Journal</span>
-                        <span class="badge badge-cite">Explainable AI</span>
-                    </div>
-                </div>
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🎓</div>
+                    <h3><a href="https://github.com/raselahmed1337/FindPhdApp" target="_blank" rel="noopener">FindPhD App</a></h3>
+                    <p class="project-desc">A real-time web app that scrapes PhD positions from multiple sources worldwide and matches them to a user's CV, with an AI news feed.</p>
+                    <div class="project-tags"><span class="badge badge-cite">AI Agents</span><span class="badge badge-cite">Recommendation</span></div>
+                </article>
 
-                <!-- Project 3: Medical Imaging -->
-                <div class="project-card">
-                    <div class="project-icon">🏥</div>
-                    <h3>CNN Medical Image Classifier</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">Designed and trained customized Convolutional Neural Networks (CNN) for classifying Chest X-rays into COVID-19, Pneumonia, and Normal categories.</p>
-                    <div style="margin-top: 1rem;">
-                        <span class="badge badge-scopus">Scopus</span>
-                        <span class="badge badge-cite">Deep Learning</span>
-                    </div>
-                </div>
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">📄</div>
+                    <h3><a href="https://github.com/raselahmed1337/QnAChatBot" target="_blank" rel="noopener">Document Q&amp;A Chatbot</a></h3>
+                    <p class="project-desc">A local Q&amp;A web app that indexes PDFs with a TF-IDF retriever and generates answers with a remote LLM through OpenRouter.</p>
+                    <div class="project-tags"><span class="badge badge-cite">RAG</span><span class="badge badge-cite">LLM</span><span class="badge badge-cite">Python</span></div>
+                </article>
 
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🤝</div>
+                    <h3><a href="https://github.com/raselahmed1337/Multi-AI-Agent-with-CrewAI" target="_blank" rel="noopener">Multi-Agent Systems with CrewAI</a></h3>
+                    <p class="project-desc">Hands-on notebooks showing how to build and coordinate multiple AI agents that collaborate on tasks using CrewAI.</p>
+                    <div class="project-tags"><span class="badge badge-cite">CrewAI</span><span class="badge badge-cite">Multi-agent</span></div>
+                </article>
             </div>
         </section>
 
@@ -180,27 +292,27 @@
             <h2 class="section-title">Technical Skills</h2>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <span class="skill-icon">🤖</span>
+                    <span class="skill-icon" aria-hidden="true">🤖</span>
                     <h3 class="skill-title">AI & Research</h3>
-                    <p class="skill-description">Machine Learning, Ensemble Learning, Explainable AI, Agentic AI</p>
+                    <p class="skill-description">Machine Learning, Ensemble Learning, Explainable AI, Agentic AI (LangGraph, CrewAI), RAG</p>
                 </div>
                 <div class="skill-card">
-                    <span class="skill-icon">📐</span>
+                    <span class="skill-icon" aria-hidden="true">📐</span>
                     <h3 class="skill-title">Quantitative Methods</h3>
                     <p class="skill-description">Experimental Design, Mathematical Modeling, Optimization, Model Evaluation</p>
                 </div>
                 <div class="skill-card">
-                    <span class="skill-icon">💻</span>
+                    <span class="skill-icon" aria-hidden="true">💻</span>
                     <h3 class="skill-title">Programming</h3>
                     <p class="skill-description">Python, C/C++, Bash, Rust</p>
                 </div>
                 <div class="skill-card">
-                    <span class="skill-icon">🗄️</span>
+                    <span class="skill-icon" aria-hidden="true">🗄️</span>
                     <h3 class="skill-title">Databases</h3>
                     <p class="skill-description">Oracle, PostgreSQL, MySQL, NoSQL</p>
                 </div>
                 <div class="skill-card">
-                    <span class="skill-icon">🛠️</span>
+                    <span class="skill-icon" aria-hidden="true">🛠️</span>
                     <h3 class="skill-title">Tools & Workflow</h3>
                     <p class="skill-description">Git/GitHub, Docker, Anaconda, LaTeX</p>
                 </div>

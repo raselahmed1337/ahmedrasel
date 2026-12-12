@@ -3,72 +3,137 @@
     "title": "A novel integrated logistic regression model enhanced with recursive feature elimination and explainable artificial intelligence for dementia prediction",
     "year": 2024,
     "venue": "Healthcare Analytics, 6, 100362",
-    "authors": ["R. Ahmed", "N. Fahad", "M. S. U. Miah", "M. J. Hossen", "M. K. Morol", "M. Mahmud", "M. M. Rahman"],
+    "authors": [
+      "R. Ahmed",
+      "N. Fahad",
+      "M. S. U. Miah",
+      "M. J. Hossen",
+      "M. K. Morol",
+      "M. Mahmud",
+      "M. M. Rahman"
+    ],
     "citations": 46,
     "quartile": "Q1",
-    "doi": "10.1016/j.health.2024.100362"
+    "doi": "10.1016/j.health.2024.100362",
+    "first_author": true
   },
   {
     "title": "Generative artificial intelligence in clinical practice: A mini-review of applications, benefits, and limitations (2020–2025)",
     "year": 2025,
     "venue": "Frontiers in Digital Health, 7, 1653369",
-    "authors": ["N. Fahad", "S. B. Hasan", "R. Ahmed", "R. I. Rabbi", "F. Ahmed", "M. J. Hossen", "T. H. Liew"],
+    "authors": [
+      "N. Fahad",
+      "S. B. Hasan",
+      "R. Ahmed",
+      "R. I. Rabbi",
+      "F. Ahmed",
+      "M. J. Hossen",
+      "T. H. Liew"
+    ],
     "citations": 15,
     "quartile": "Q1",
-    "doi": "10.3389/fdgth.2025.1653369"
+    "doi": "10.3389/fdgth.2025.1653369",
+    "first_author": false
   },
   {
     "title": "Preventing students’ mental health problems with the help of data mining",
     "year": 2024,
     "venue": "International Journal of Computing, 23(1), 101–108",
-    "authors": ["M. N. Hossain", "N. Fahad", "R. Ahmed", "A. Sen", "M. S. Al Huda", "M. I. Hossen"],
+    "authors": [
+      "M. N. Hossain",
+      "N. Fahad",
+      "R. Ahmed",
+      "A. Sen",
+      "M. S. Al Huda",
+      "M. I. Hossen"
+    ],
     "citations": 15,
     "quartile": "Q3",
-    "doi": "https://doi.org/10.47839/ijc.23.1.3441"
+    "doi": "10.47839/ijc.23.1.3441",
+    "first_author": false
   },
   {
     "title": "HyOPTEnsemble: Custom-weighted soft-voting hyperparameter optimization ensemble model with explainable AI for predicting mental state among university students",
     "year": 2026,
     "venue": "Discover Artificial Intelligence, 6, Article 136",
-    "authors": ["R. Ahmed", "N. Fahad", "K. Bhattacharjee", "M. S. U. Miah", "M. J. Hossen"],
+    "authors": [
+      "R. Ahmed",
+      "N. Fahad",
+      "K. Bhattacharjee",
+      "M. S. U. Miah",
+      "M. J. Hossen"
+    ],
     "citations": 3,
     "quartile": "Q1",
-    "doi": "https://doi.org/10.1007/s44163-025-00708-9"
+    "doi": "10.1007/s44163-025-00708-9",
+    "first_author": true
   },
   {
     "title": "Two-stage load scheduling optimization for balancing demand-side and supply-side objectives",
     "year": 2025,
     "venue": "2025 IEEE International Conference on Environment and Electrical Engineering & IEEE Industrial and Commercial Power Systems Europe",
-    "authors": ["R. Ahmed", "W. N. Tan", "M. T. Gan", "S. C. Yip"],
+    "authors": [
+      "R. Ahmed",
+      "W. N. Tan",
+      "M. T. Gan",
+      "S. C. Yip"
+    ],
     "citations": 0,
     "quartile": "Scopus, Web of Science",
-    "doi": "https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169218"
+    "doi": "10.1109/EEEIC/ICPSEurope64998.2025.11169218",
+    "first_author": true
   },
   {
     "title": "Advancements in human movement monitoring: A comprehensive approach leveraging deep learning and machine learning techniques",
     "year": 2025,
     "venue": "AIP Conference Proceedings, 3367(1), 020001",
-    "authors": ["F. S. Prity", "N. Fahad", "R. Ahmed", "M. K. Morol", "K. O. M. Goh", "R. J. Sadib", "K. A. Rahman"],
+    "authors": [
+      "F. S. Prity",
+      "N. Fahad",
+      "R. Ahmed",
+      "M. K. Morol",
+      "K. O. M. Goh",
+      "R. J. Sadib",
+      "K. A. Rahman"
+    ],
     "citations": 0,
     "quartile": "Scopus",
-    "doi": "https://doi.org/10.1063/5.0299187"
+    "doi": "10.1063/5.0299187",
+    "first_author": false
   },
   {
     "title": "MIC: Medical image classification using chest X-ray (COVID-19 & pneumonia) dataset with the help of CNN and customized CNN",
     "year": 2024,
     "venue": "Proceedings of the 3rd International Conference on Computing Advancements, 1007–1013",
-    "authors": ["N. Fahad", "R. Ahmed", "F. Jahan", "R. J. Sadib", "M. K. Morol", "M. A. A. Jubair"],
+    "authors": [
+      "N. Fahad",
+      "R. Ahmed",
+      "F. Jahan",
+      "R. J. Sadib",
+      "M. K. Morol",
+      "M. A. A. Jubair"
+    ],
     "citations": 4,
     "quartile": "Scopus",
-    "doi": "https://dl.acm.org/doi/abs/10.1145/3723178.3723312"
+    "doi": "10.1145/3723178.3723312",
+    "first_author": false
   },
-{
+  {
     "title": "Fusion of machine learning techniques for robust anomaly detection in cybersecurity during data sharing",
     "year": 2026,
     "venue": "AIP Conference Proceedings, 3462(1), 060008",
-    "authors": ["R. Ahmed", "A. Sen", "N. Fahad", "M. J. Hossen", "S. H. Tasnim", "S. Hossain", "T. Ahmed"],
+    "authors": [
+      "R. Ahmed",
+      "A. Sen",
+      "N. Fahad",
+      "M. J. Hossen",
+      "S. H. Tasnim",
+      "S. Hossain",
+      "T. Ahmed"
+    ],
     "citations": 0,
     "quartile": "Scopus",
-    "doi": "https://doi.org/10.1063/5.0312873"
-}
+    "doi": "10.1063/5.0312873",
+    "first_author": true
+  }
 ]
