@@ -23,3 +23,4 @@ print("✅ Created: .gitignore")
 print(f"\n🎉 Success! All files have been created in the '{folder_name}' folder.")
 print("You can now open this folder, review the files, and push them to GitHub.")__pycache__/
 *.pyc
+pending_papers.json
